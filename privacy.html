@@ -43,10 +43,10 @@
 
 <div class="container">
   <h1 class="page-title">Privacy Policy</h1>
-  <p class="last-updated">Last updated: March 26, 2026</p>
+  <p class="last-updated">Last updated: December 3, 2026</p>
 
   <div class="highlight-box">
-    <p><strong>Short version:</strong> The SendToAI extension reads your local project files to bundle them — that data never leaves your machine and is never sent to us. The only personal data we ever receive is what you provide at checkout (name and email), and that is handled by Lemon Squeezy.</p>
+    <p><strong>Short version:</strong> The SendToAI extension reads your local project files to bundle them — that data never leaves your machine and is never sent to us. The only personal data we ever receive is what you provide at checkout (name and email), and that is handled by Stripe, our merchant of record.</p>
   </div>
 
   <p>This Privacy Policy describes how OxainZ ("we", "us", or "our") handles information in connection with the SendToAI VS Code extension and website at sendtoai.dev.</p>
@@ -66,16 +66,16 @@
   </ul>
 
   <h2>3. License Key Validation</h2>
-  <p>If you purchase SendToAI Pro, the extension will make HTTPS requests to the Lemon Squeezy License API to activate and periodically validate your license key. These requests include:</p>
+  <p>If you purchase SendToAI Pro, the extension makes HTTPS requests to the SendToAI license service (sendtoai-refund-hook.oxainz.workers.dev, run by us on Cloudflare Workers) to activate and periodically validate your license key. Keys bought through Lemon Squeezy before 2027 may also be checked with the Lemon Squeezy License API until it shuts down on March 31, 2027. These requests include:</p>
   <ul>
     <li>Your license key (a UUID string)</li>
     <li>An activation name made of your computer's hostname and a random identifier generated once per install, so you can recognise each machine when managing activations. No hardware identifiers, no account data.</li>
   </ul>
-  <p>These requests go directly to Lemon Squeezy's servers. We do not operate a separate validation server and do not log these requests ourselves.</p>
+  <p>The license service stores, for each key: the key, its activation limit, the activation names and identifiers of the machines it is active on, the order reference and the purchaser's email address. It does not keep a log of individual validation requests; Cloudflare may keep short-lived operational logs of errors.</p>
 
   <h2>4. Purchase Data</h2>
-  <p>When you purchase SendToAI Pro, your payment and personal details (name, email address, billing information) are collected and processed by <strong>Lemon Squeezy</strong>, our payment processor and merchant of record. We receive only a summary of the transaction (that a purchase was made) and your email address for license delivery purposes.</p>
-  <p>Lemon Squeezy's privacy practices are governed by their <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
+  <p>When you purchase SendToAI Pro, your payment and personal details (name, email address, billing information) are collected and processed by <strong>Stripe</strong> through its Managed Payments service, which acts as merchant of record (your receipt names Link, Stripe's checkout). We receive a summary of the transaction and your email address, which we keep with your license key for support and refunds.</p>
+  <p>Stripe's privacy practices are governed by its <a href="https://stripe.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>. Purchases made through Lemon Squeezy before 2027 were processed under the <a href="https://www.lemonsqueezy.com/privacy" target="_blank" rel="noopener">Lemon Squeezy Privacy Policy</a>.</p>
 
   <h2>5. Website Analytics</h2>
   <p>The sendtoai.dev website does not use Google Analytics or any third-party analytics service. We do not place cookies on your browser. Standard server access logs (IP address, pages visited, referrer) may be retained for up to 30 days for security and debugging purposes only.</p>
