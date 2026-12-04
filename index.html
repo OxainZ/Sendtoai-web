@@ -146,6 +146,8 @@ nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center
 .stat-val { font-family: var(--display); font-size: 26px; font-weight: 800; color: var(--fg); }
 .stat-lbl { font-family: var(--mono); font-size: 11px; color: var(--fg3); margin-top: 2px; }
 .stat-div { width: 1px; height: 36px; background: var(--border2); }
+.demo-gif { width: 100%; max-width: 960px; margin: 52px auto 0; animation: fadeUp 0.6s 0.5s ease both; }
+.demo-gif img { display: block; width: 100%; height: auto; border: 1px solid var(--border2); border-radius: 10px; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
 .demo-wrap { width: 100%; max-width: 680px; margin: 52px auto 0; animation: fadeUp 0.6s 0.5s ease both; }
 .demo-bar { display: flex; align-items: center; gap: 8px; background: var(--bg3); border: 1px solid var(--border2); border-bottom: none; border-radius: 10px 10px 0 0; padding: 10px 16px; }
 .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
@@ -276,6 +278,9 @@ footer { border-top: 1px solid var(--border); padding: 40px; display: flex; alig
     <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">data sent to us</div></div>
     <div class="stat-div"></div>
     <div class="stat"><div class="stat-val">$0</div><div class="stat-lbl">monthly — Pro is $14.99 once</div></div>
+  </div>
+  <div class="demo-gif">
+    <img src="/demo.gif" width="960" height="672" alt="Send to AI in VS Code: pick files and type a prompt, Bundle copies them, paste into any AI chat, then Apply AI Reply writes the answer back to your files after a diff preview">
   </div>
   <div class="demo-wrap">
     <div class="demo-bar">
