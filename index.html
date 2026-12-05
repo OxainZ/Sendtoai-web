@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Paste Your Entire Codebase into ChatGPT or Claude — SendToAI</title>
-<meta name="description" content="Free VS Code extension that bundles your whole project — or just the files with errors — into one paste-ready block for ChatGPT, Claude, Gemini or any AI, then applies the AI's reply back to your files. No API key, no upload.">
+<meta name="description" content="Free VS Code extension that bundles your project, or just the files with errors, into one paste for ChatGPT, Claude or Gemini and applies the reply. No API key.">
 <link rel="canonical" href="https://sendtoai.dev/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Paste Your Entire Codebase into ChatGPT or Claude — SendToAI">
@@ -73,7 +73,7 @@
     {
       "@type": "Question",
       "name": "What's the refund policy?",
-      "acceptedAnswer": { "@type": "Answer", "text": "30-day full refund, no questions asked. If you're not happy for any reason within 30 days of purchase, email support@sendtoai.dev and we'll refund you immediately." }
+      "acceptedAnswer": { "@type": "Answer", "text": "30-day full refund, no questions asked. If you're not happy for any reason within 30 days of purchase, email support@sendtoai.dev and we'll refund you within 2 business days." }
     },
     {
       "@type": "Question",
@@ -93,10 +93,15 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Fonts are served from this site (SIL Open Font License, see /fonts/LICENSE-*.txt). Nothing is loaded from a third party. */
+@font-face { font-family: 'Syne'; font-style: normal; font-weight: 400 800; font-display: swap; src: url(/fonts/syne-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); }
 :root {
   --bg:       #0d0d0d;
   --bg2:      #141414;
@@ -110,6 +115,7 @@
   --orange2:  #f09050;
   --orange-dim: rgba(224,123,57,0.12);
   --orange-glow: rgba(224,123,57,0.25);
+  --on-orange: #0d0d0d;   /* text on an orange fill: 6.5:1 (white was 2.97:1, below WCAG AA) */
   --green:    #4caf80;
   --mono:     'IBM Plex Mono', monospace;
   --sans:     'IBM Plex Sans', sans-serif;
@@ -125,7 +131,7 @@ nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center
 .nav-links { display: flex; align-items: center; gap: 28px; }
 .nav-links a { color: var(--fg2); text-decoration: none; font-family: var(--mono); font-size: 12px; transition: color 0.15s; }
 .nav-links a:hover { color: var(--fg); }
-.nav-cta { background: var(--orange) !important; color: #fff !important; padding: 7px 16px; border-radius: 6px; font-family: var(--sans) !important; font-size: 13px !important; font-weight: 500; }
+.nav-cta { background: var(--orange) !important; color: var(--on-orange) !important; padding: 7px 16px; border-radius: 6px; font-family: var(--sans) !important; font-size: 13px !important; font-weight: 500; }
 .nav-cta:hover { background: var(--orange2) !important; }
 .hero { position: relative; min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px 60px; overflow: hidden; }
 .hero-glow { position: absolute; top: -100px; left: 50%; transform: translateX(-50%); width: 700px; height: 700px; background: radial-gradient(circle, rgba(224,123,57,0.14) 0%, transparent 70%); pointer-events: none; }
@@ -137,7 +143,7 @@ nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center
 .hero h1 .dim { color: var(--fg2); }
 .hero-sub { font-size: 18px; color: var(--fg2); max-width: 560px; margin-top: 20px; line-height: 1.7; animation: fadeUp 0.5s 0.2s ease both; }
 .hero-actions { display: flex; align-items: center; gap: 14px; margin-top: 36px; animation: fadeUp 0.5s 0.3s ease both; }
-.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: #fff; padding: 13px 26px; border-radius: 8px; font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; transition: background 0.15s, transform 0.15s; }
+.btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: var(--on-orange); padding: 13px 26px; border-radius: 8px; font-family: var(--display); font-weight: 700; font-size: 15px; text-decoration: none; transition: background 0.15s, transform 0.15s; }
 .btn-primary:hover { background: var(--orange2); transform: translateY(-1px); }
 .btn-secondary { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: var(--fg2); padding: 13px 22px; border-radius: 8px; border: 1px solid var(--border2); font-family: var(--mono); font-size: 13px; text-decoration: none; transition: all 0.15s; }
 .btn-secondary:hover { border-color: var(--orange); color: var(--fg); }
@@ -155,9 +161,10 @@ nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center
 .demo-dot.y { background: #febc2e; }
 .demo-dot.g { background: #28c840; }
 .demo-title { font-family: var(--mono); font-size: 11px; color: var(--fg3); margin-left: 6px; }
-.demo-body { background: var(--bg2); border: 1px solid var(--border2); border-radius: 0 0 10px 10px; padding: 20px 24px; font-family: var(--mono); font-size: 13px; line-height: 1.8; text-align: left; overflow: hidden; }
-.demo-line { display: flex; gap: 16px; }
-.demo-line .ln { color: var(--fg3); user-select: none; width: 20px; flex-shrink: 0; }
+.demo-body { background: var(--bg2); border: 1px solid var(--border2); border-radius: 0 0 10px 10px; padding: 20px 24px; font-family: var(--mono); font-size: 13px; line-height: 1.8; text-align: left; overflow-x: auto; }
+.demo-line { display: flex; white-space: pre; }   /* pre: keeps the space after "PROJECT: " and never wraps */
+.demo-line > span { flex-shrink: 0; }
+.demo-line .ln { color: var(--fg3); user-select: none; width: 20px; margin-right: 16px; }
 .c-div { color: #5a6a7a; } .c-key { color: var(--orange); } .c-val { color: #a8d8a0; } .c-num { color: #7ab8e8; } .c-str { color: #d4a06a; }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 .logos-strip { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 22px 40px; display: flex; align-items: center; justify-content: center; gap: 16px; overflow: hidden; }
@@ -184,14 +191,15 @@ section { position: relative; z-index: 1; }
 .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 56px; }
 .feat-card { background: var(--bg2); padding: 32px 28px; transition: background 0.2s; }
 .feat-card:hover { background: var(--bg3); }
+.feat-card:last-child:nth-child(3n+2) { grid-column: span 2; }   /* no empty cell in the last row */
 .feat-emoji { font-size: 24px; margin-bottom: 14px; }
 .feat-title { font-family: var(--display); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
 .feat-desc { font-size: 14px; color: var(--fg2); line-height: 1.6; }
-.feat-pro { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 700; background: linear-gradient(135deg,#f7b733,#e07b39); color: #fff; padding: 2px 6px; border-radius: 6px; margin-left: 6px; vertical-align: middle; letter-spacing: 0.4px; }
+.feat-pro { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 700; background: linear-gradient(135deg,#f7b733,#e07b39); color: var(--on-orange); padding: 2px 6px; border-radius: 6px; margin-left: 6px; vertical-align: middle; letter-spacing: 0.4px; }
 .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 56px; max-width: 1100px; }
 .plan-card { border: 1px solid var(--border2); border-radius: 12px; padding: 36px 32px; background: var(--bg2); position: relative; }
 .plan-card.featured { border-color: var(--orange); background: linear-gradient(135deg, rgba(224,123,57,0.06) 0%, var(--bg2) 60%); }
-.plan-badge { position: absolute; top: -12px; left: 32px; background: var(--orange); color: #fff; font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 3px 12px; border-radius: 100px; letter-spacing: 0.5px; }
+.plan-badge { position: absolute; top: -12px; left: 32px; background: var(--orange); color: var(--on-orange); font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 3px 12px; border-radius: 100px; letter-spacing: 0.5px; }
 .plan-name { font-family: var(--display); font-size: 20px; font-weight: 800; margin-bottom: 6px; }
 .plan-price { font-family: var(--display); font-size: 44px; font-weight: 800; line-height: 1; margin: 16px 0 4px; }
 .plan-price sup { font-size: 20px; vertical-align: top; margin-top: 8px; }
@@ -203,7 +211,7 @@ section { position: relative; z-index: 1; }
 .plan-features li.dim { opacity: 0.4; }
 .plan-features li.dim .chk { color: var(--fg3); }
 .plan-btn { display: block; text-align: center; padding: 12px; border-radius: 7px; font-family: var(--display); font-weight: 700; font-size: 14px; text-decoration: none; transition: all 0.15s; }
-.plan-btn.orange { background: var(--orange); color: #fff; }
+.plan-btn.orange { background: var(--orange); color: var(--on-orange); }
 .plan-btn.orange:hover { background: var(--orange2); }
 .plan-btn.ghost { background: transparent; color: var(--fg2); border: 1px solid var(--border2); }
 .plan-btn.ghost:hover { border-color: var(--fg2); color: var(--fg); }
@@ -241,10 +249,15 @@ footer { border-top: 1px solid var(--border); padding: 40px; display: flex; alig
   .section-inner { padding: 70px 20px; }
   .how-grid { grid-template-columns: 1fr; }
   .how-card::after { width: 100%; height: 1px; top: auto; bottom: 0; right: 0; }
-  .feat-grid { grid-template-columns: 1fr; }
+  .feat-grid { grid-template-columns: 1fr; } .feat-card:last-child:nth-child(3n+2) { grid-column: auto; }
+  .demo-body { font-size: 11px; padding: 16px; }
   .pricing-grid { grid-template-columns: 1fr; max-width: 100%; }
   .compare-table { font-size: 12px; } .compare-table td, .compare-table th { padding: 10px 12px; }
   footer { flex-direction: column; align-items: flex-start; padding: 30px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 </style>
 </head>
@@ -275,7 +288,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; display: flex; alig
     <div class="stat-div"></div>
     <div class="stat"><div class="stat-val">4</div><div class="stat-lbl">output formats</div></div>
     <div class="stat-div"></div>
-    <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">data sent to us</div></div>
+    <div class="stat"><div class="stat-val">0</div><div class="stat-lbl">lines of your code sent to us</div></div>
     <div class="stat-div"></div>
     <div class="stat"><div class="stat-val">$0</div><div class="stat-lbl">monthly — Pro is $14.99 once</div></div>
   </div>
@@ -435,7 +448,7 @@ footer { border-top: 1px solid var(--border); padding: 40px; display: flex; alig
           <li class="dim"><span class="chk">—</span> Fit to AI Window</li>
         </ul>
         <a class="plan-btn ghost" href="https://marketplace.visualstudio.com/items?itemName=OxainZ.sendtoai" target="_blank" rel="noopener">Install from Marketplace →</a>
-        <p style="margin:10px 0 0;font-size:13px;opacity:.75">Using Cursor, Windsurf or VSCodium? <a href="https://open-vsx.org/extension/oxainz/sendtoai" target="_blank" rel="noopener">Install from Open VSX →</a></p>
+        <p style="margin:10px 0 0;font-size:13px;opacity:.75">Using Cursor, Windsurf or VSCodium? <a href="https://open-vsx.org/extension/oxainz/sendtoai" target="_blank" rel="noopener" style="color:var(--orange2)">Install from Open VSX →</a></p>
       </div>
       <div class="plan-card featured">
         <div class="plan-badge">PAY ONCE</div>
@@ -500,43 +513,43 @@ footer { border-top: 1px solid var(--border); padding: 40px; display: flex; alig
     <h2 class="section-title">Common questions.</h2>
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How do I give ChatGPT or Claude my entire codebase?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">How do I give ChatGPT or Claude my entire codebase?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">Install SendToAI in VS Code, open your project, press Ctrl+Alt+B (⌘+Alt+B on Mac) to open the Send to AI panel, and click <strong>Bundle to Clipboard</strong>. It scans your file tree, skips node_modules, lock files, binaries and anything in .gitignore, and copies everything else to your clipboard as one structured text block — a file tree plus every file's contents, clearly labelled. Paste that single block into the ChatGPT or Claude chat box and the AI can see your whole project at once.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How does this get around ChatGPT's file upload limit?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">How does this get around ChatGPT's file upload limit?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">ChatGPT's per-message cap on uploads applies to file <em>attachments</em>. SendToAI sidesteps it by turning your project into one pasted text block instead — pasted text has no file count at all. The real constraint becomes the model's context window, which SendToAI shows you before you paste: color-coded bars for ChatGPT Free, ChatGPT Plus, Claude, Gemini and the 1M paid plans tell you whether your bundle fits.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How many files can I bundle? What are the limits?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">How many files can I bundle? What are the limits?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">The free tier bundles the 50 most relevant files for your prompt; Pro ($14.99 one-time) removes the cap entirely. In practice the binding limit is your AI's context window, not the file count — a 200-file project may fit Claude's 200K to 1M window easily while 30 huge files won't fit ChatGPT Free. The token estimator and context bars show this before you paste, and Pro's Fit to AI Window auto-trims the bundle to a chosen model's window.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Does SendToAI send my code anywhere?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">Does SendToAI send my code anywhere?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">Never. All file reading and bundling happens entirely on your local machine, and the free tier makes no network requests at all. With a Pro key, the extension contacts the Send to AI license service and sends the key plus an activation name (your computer's hostname and a random per-install id), nothing about your code. Your source code is only sent to wherever you paste it (i.e. Claude, ChatGPT, etc.), and that's entirely in your control.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How do I get my Pro license key after purchase?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">How do I get my Pro license key after purchase?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">The page you land on after paying shows your key with <strong>Activate in VS Code / Cursor / Windsurf</strong> buttons: click one, confirm in the editor, and Pro is on. The key is also emailed to you. To do it by hand, open the Command Palette (Ctrl+Shift+P) and run "Send to AI: Enter License Key". (Bought through Lemon Squeezy before 2027? Your key is in that order email and keeps working.)</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Can I use Pro on multiple computers?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">Can I use Pro on multiple computers?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">Yes — each Pro license allows activation on up to 5 machines. Teams: the Team pack ($39 one-time) is one key with 25 activations for up to 5 developers. Need more seats? Email support@sendtoai.dev.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">What's the refund policy?<span class="faq-arrow">↓</span></button>
-        <div class="faq-a">30-day full refund, no questions asked. If you're not happy for any reason within 30 days of purchase, email support@sendtoai.dev and we'll refund you immediately. See the full <a href="/refund" style="color:var(--orange)">Refund Policy</a>.</div>
+        <button class="faq-q" type="button" aria-expanded="false">What's the refund policy?<span class="faq-arrow">↓</span></button>
+        <div class="faq-a">30-day full refund, no questions asked. If you're not happy for any reason within 30 days of purchase, email support@sendtoai.dev and we'll refund you within 2 business days. See the full <a href="/refund" style="color:var(--orange)">Refund Policy</a>.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Is this a subscription?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">Is this a subscription?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">No. SendToAI Pro is a one-time payment of $14.99 (plus VAT where applicable). The Team pack is $39 one-time for up to 5 developers. You get a lifetime license with no recurring charges, and all future Pro features are included.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">What is "Fit to AI Window"?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">What is "Fit to AI Window"?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">A Pro feature that automatically sizes your bundle to fit a specific AI's context window. Pick "ChatGPT Plus 54K" and SendToAI keeps the files most relevant to what you're working on — ranked by your prompt plus the import graph, so the dependencies of those files come along too — and drops the least relevant until it fits. Dumb bundlers cut the biggest files; this one cuts the least useful.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">What AI tools does it work with?<span class="faq-arrow">↓</span></button>
+        <button class="faq-q" type="button" aria-expanded="false">What AI tools does it work with?<span class="faq-arrow">↓</span></button>
         <div class="faq-a">Any AI that accepts text input. It's been tested and optimized for Claude (with a dedicated XML format), ChatGPT, Gemini, Grok, GitHub Copilot Chat, and any other AI assistant or API that accepts text context.</div>
       </div>
     </div>
@@ -571,11 +584,6 @@ footer { border-top: 1px solid var(--border); padding: 40px; display: flex; alig
   </div>
 </footer>
 
-<script>
-function toggleFaq(btn) {
-  const item = btn.closest('.faq-item');
-  item.classList.toggle('open');
-}
-</script>
+<script src="/site.js" defer></script>
 </body>
 </html>
