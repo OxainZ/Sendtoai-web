@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Source of /og-image.png (1200 x 630). Not deployed (.vercelignore).
+     Regenerate after changing the headline:
+       npx playwright screenshot --viewport-size=1200,630 "file://$PWD/tools/og-image.html" og-image.png
+     or open this file in a 1200 x 630 browser window and take a screenshot. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<style>
+@font-face { font-family: 'Syne'; font-weight: 400 800; src: url(../fonts/syne-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 400; src: url(../fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-weight: 500; src: url(../fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; src: url(../fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2'); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+body { background: #0d0d0d; color: #f0ede8; font-family: 'IBM Plex Sans', sans-serif; position: relative; }
+.glow { position: absolute; top: -260px; right: -180px; width: 820px; height: 820px; background: radial-gradient(circle, rgba(224,123,57,0.20) 0%, transparent 68%); }
+.bar { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: #e07b39; }
+.wrap { position: absolute; left: 90px; right: 90px; top: 74px; bottom: 70px; display: flex; flex-direction: column; }
+.logo { display: flex; align-items: center; gap: 16px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 38px; }
+.logo svg { width: 46px; height: 46px; }
+h1 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 68px; line-height: 1.08; letter-spacing: -0.03em; margin-top: 50px; white-space: nowrap; }
+h1 span { color: #e07b39; }
+p { font-size: 28px; line-height: 1.45; color: #a09a92; margin-top: 34px; max-width: 940px; }
+.pills { display: flex; gap: 14px; margin-top: auto; }
+.pill { display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 20px; color: #f0ede8; padding: 10px 22px; border-radius: 100px; background: #1a1a1a; border: 1px solid #2e2e2e; }
+.dot { width: 11px; height: 11px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="bar"></div>
+<div class="wrap">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e07b39" d="M13.5 1 4 13.5h6.2L8.9 23 20 9.6h-6.6z"/></svg>
+    SendToAI
+  </div>
+  <h1>Copy your code to any AI.<br><span>Apply the reply back.</span></h1>
+  <p>Bundle your project, or just the files with errors, into one paste. Then write the AI's answer back into your files. No API key.</p>
+  <div class="pills">
+    <div class="pill"><span class="dot" style="background:#e07b39"></span>Claude</div>
+    <div class="pill"><span class="dot" style="background:#10a37f"></span>ChatGPT</div>
+    <div class="pill"><span class="dot" style="background:#4285f4"></span>Gemini</div>
+    <div class="pill">VS Code · free to start</div>
+  </div>
+</div>
+</body>
+</html>
